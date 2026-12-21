@@ -1,0 +1,13 @@
+# Render blueprint: one web service that serves the site and the API.
+services:
+  - type: web
+    name: jotno
+    runtime: node
+    buildCommand: npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: MONGODB_URI
+        sync: false
