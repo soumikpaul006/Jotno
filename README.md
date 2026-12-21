@@ -50,6 +50,16 @@ Example with MongoDB Atlas and Render:
 5. Paste the connection string when it asks for `MONGODB_URI`.
 6. Open `/api/health` on the new address. `{"ok":true}` means the database is connected.
 
+### Or deploy on Vercel
+
+`vercel.json` holds the build settings, and `api/index.js` runs the Express API.
+
+1. Import the GitHub repository in Vercel. Keep the root directory as it is.
+2. Add an environment variable named `MONGODB_URI` with your Atlas connection string.
+3. In Atlas network access, allow `0.0.0.0/0`, because Vercel's addresses change.
+   Use a long random database password and a database user limited to this database.
+4. Deploy, then open `/api/health`. `{"ok":true}` means the database is connected.
+
 ## Before you launch
 
 - Replace the placeholders in `people.js`.
